@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+  <title>Fresh Dairy | Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🥛</div><div><h1>Fresh Dairy</h1><p>DAIRY BILLING & SALES</p></div></div>
+    <div class="top-actions"><span class="today" id="today"></span><button class="btn btn-outline" id="operatorToggle">⚙ Operator panel</button></div>
+  </header>
+
+  <main class="layout">
+    <section class="main-column">
+      <div class="welcome"><div><span class="eyebrow">DAILY SALES COUNTER</span><h2>New customer bill</h2><p>Choose products, enter quantity and generate the bill.</p></div><div class="live-dot">● System ready</div></div>
+      <section class="panel customer-panel">
+        <div class="section-heading"><h3>Customer details</h3><span class="muted">Optional</span></div>
+        <div class="customer-grid">
+          <label>Customer name<input id="customerName" placeholder="e.g. Rahul Sharma"></label>
+          <label>Mobile number<input id="customerPhone" inputmode="numeric" placeholder="10-digit mobile number"></label>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><h3>Products & quantity</h3><p class="muted">Today's prices are used automatically.</p></div><span class="price-date" id="priceDate"></span></div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+      <section class="panel cart-panel">
+        <div class="section-heading"><h3>Bill summary</h3><button class="text-btn" id="clearBill">Clear bill</button></div>
+        <div id="cartContent" class="empty-cart">Your bill is empty. Add a product above to begin.</div>
+        <div class="totals" id="totals" hidden>
+          <div><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+          <div class="grand-total"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div>
+        </div>
+        <div class="bill-actions"><button class="btn btn-light" id="saveBill" disabled>Save bill</button><button class="btn btn-primary" id="printBill" disabled>🖨 Print bill</button></div>
+      </section>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel quick-panel"><span class="eyebrow">TODAY AT A GLANCE</span><div class="quick-stat"><strong id="todaySales">₹0.00</strong><span>Saved sales today</span></div><div class="quick-stat secondary"><strong id="todayBills">0</strong><span>Bills generated today</span></div></section>
+      <section class="panel history-panel"><div class="section-heading"><h3>Recent bills</h3><button class="text-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><p class="muted">No saved bills yet.</p></div></section>
+      <div class="tip"><strong>💡 Operator tip</strong><p>Update the day's product rates in the Operator panel before starting sales.</p></div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="operatorModal" hidden>
+    <section class="modal panel">
+      <div class="modal-heading"><div><span class="eyebrow">STORE SETTINGS</span><h2>Operator panel</h2><p class="muted">Set the selling price for each product.</p></div><button class="icon-btn" id="closeOperator" aria-label="Close">✕</button></div>
+      <div class="notice">Rates are saved in this browser on this device. Update them whenever today's prices change.</div>
+      <div id="priceEditor" class="price-editor"></div>
+      <div class="modal-actions"><button class="btn btn-light" id="resetPrices">Reset defaults</button><button class="btn btn-primary" id="savePrices">Save today's prices</button></div>
+      <p class="small-note">This is a browser-based demo. It does not include secure staff accounts or cloud synchronisation.</p>
+    </section>
+  </div>
+
+  <div class="print-area" id="printArea"></div>
+  <footer>Fresh Dairy Billing System <span>•</span> Simple, fast and ready for your counter</footer>
+  <script src="script.js"></script>
+</body>
+</html>
